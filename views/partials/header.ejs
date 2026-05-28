@@ -1,0 +1,19 @@
+<header>
+  <nav class="container">
+    <div class="logo">Airbnb</div>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <% if (isLoggedIn) { %>
+        <li><a href="/favourites">Favourites</a></li>
+        <li><a href="/bookings">Bookings</a></li>
+        <li><a href="/host/add-home">Add Home</a></li>
+      <% } %>
+    </ul>
+    <% if (!isLoggedIn) { %>
+      <a href="/login" class="login-btn">Login</a>
+    <% } else { %>
+      <a href="/logout" class="login-btn">Logout</a>
+    <% } %>
+  </nav>
+</header>
+

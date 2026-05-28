@@ -1,0 +1,63 @@
+/* Global styles for the app */
+:root{
+  --bg-1: #1e1e2f;
+  --bg-2: #2c2c3e;
+  --card-1: #2b2e4a;
+  --card-2: #3a3f5c;
+  --accent-1: #ff5a5f;
+  --accent-2: #ff9966;
+  --muted: #b0b0c0;
+  --glass: rgba(255,255,255,0.04);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family: 'Segoe UI', Roboto, Arial, sans-serif;background:linear-gradient(135deg,var(--bg-1),var(--bg-2));color:#f0f0f0;min-height:100vh;
+}
+
+/* Header / Nav */
+header{background:linear-gradient(145deg,var(--card-1),var(--card-2));padding:12px 24px;border-radius:0 0 12px 12px;box-shadow:0 6px 18px rgba(0,0,0,0.45);margin-bottom:22px}
+header nav{display:flex;align-items:center;gap:16px}
+.logo{font-size:1.4rem;font-weight:700;color:var(--accent-1);padding:8px 14px;border-radius:999px;background:linear-gradient(45deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));box-shadow:0 2px 10px rgba(0,0,0,0.25)}
+.nav-links{list-style:none;margin:0;padding:0;display:flex;gap:14px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px;transition:all .18s}
+.nav-links a:hover{background:rgba(255,90,95,0.08);color:var(--accent-1)}
+.login-btn{margin-left:auto;padding:8px 18px;border-radius:20px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(255,90,95,0.18)}
+
+/* Containers */
+.container{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Hero */
+.hero{margin:20px;border-radius:18px;padding:80px 24px;text-align:center;background:linear-gradient(135deg,rgba(47,47,79,0.75),rgba(60,60,110,0.75));box-shadow:0 20px 40px rgba(0,0,0,0.5)}
+.hero h1{font-size:3.2rem;line-height:1; margin:0 0 16px;background:linear-gradient(45deg,var(--accent-1),var(--accent-2),#ffd86b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:1.05rem;margin-bottom:20px}
+.cta-button{display:inline-block;padding:12px 28px;border-radius:999px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff;text-decoration:none;font-weight:700}
+
+/* Feature cards */
+.features{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin:40px 0}
+.feature{background:linear-gradient(135deg,#2f2f4f,#3c3c6e);padding:24px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.45);width:260px;text-align:center}
+.feature h3{color:#ffd86b;margin:0 0 12px}
+.feature p{color:var(--muted);margin:0}
+
+/* Cards & forms */
+.card{background:linear-gradient(145deg,var(--card-1),var(--card-2));padding:32px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.5);max-width:480px;margin:20px auto}
+form .form-group{margin-bottom:14px}
+label{display:block;margin-bottom:8px;color:#e6e6f0;font-weight:600}
+input[type='text'],input[type='email'],input[type='password'],select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:var(--glass);color:#fff}
+input:focus,select:focus{outline:none;border-color:var(--accent-1);box-shadow:0 6px 18px rgba(255,90,95,0.08)}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#fff;border:none;font-weight:700;cursor:pointer}
+
+/* Login/Signup specific */
+.login-container{max-width:420px;margin:40px auto}
+.signup-card{max-width:520px;margin:28px auto}
+
+/* Small screens */
+@media(max-width:720px){
+  .hero h1{font-size:2.2rem}
+  header nav{gap:10px}
+  .nav-links{gap:8px}
+}
+
+/* Utility */
+.muted{color:var(--muted)}

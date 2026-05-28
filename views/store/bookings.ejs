@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= pageTitle %></title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2c2c3e);
+      margin: 0;
+      padding: 20px;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+      background: linear-gradient(135deg, #2f2f4f, #3c3c6e);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    .success-icon {
+      font-size: 4em;
+      color: #4CAF50;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #ffd86b;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+    }
+
+    .subtitle {
+      color: #e0e0e0;
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+
+    .booking-details {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .booking-details h3 {
+      color: #ffd86b;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .detail-label {
+      font-weight: 500;
+      color: #e0e0e0;
+    }
+
+    .detail-value {
+      color: #ffd86b;
+      font-weight: bold;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 1em;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #ff6b6b, #ffa500);
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(45deg, #ff5252, #ff8c00);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e0e0e0;
+      border: 1px solid #4a4a6a;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .note {
+      margin-top: 30px;
+      padding: 15px;
+      background: rgba(255, 193, 7, 0.1);
+      border: 1px solid #ffc107;
+      border-radius: 10px;
+      color: #ffe066;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <% if (booking) { %>
+      <div class="success-icon">✓</div>
+      <h1>Booking Confirmed!</h1>
+      <p class="subtitle">Your reservation has been successfully processed</p>
+
+      <div class="booking-details">
+        <h3>Booking Details</h3>
+        <div class="detail-row">
+          <span class="detail-label">Property:</span>
+          <span class="detail-value"><%= booking.houseName %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Check-in:</span>
+          <span class="detail-value"><%= new Date(booking.checkin).toLocaleDateString() %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Check-out:</span>
+          <span class="detail-value"><%= new Date(booking.checkout).toLocaleDateString() %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Guests:</span>
+          <span class="detail-value"><%= booking.guests %></span>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <a href="/" class="btn btn-primary">Book Another Home</a>
+        <a href="/bookings" class="btn btn-secondary">View My Bookings</a>
+      </div>
+
+      <div class="note">
+        <strong>Note:</strong> A confirmation email has been sent to your registered email address with all booking details.
+      </div>
+    <% } else { %>
+      <h1>My Bookings</h1>
+      <p class="subtitle">Here are your upcoming bookings</p>
+      <div class="booking-details">
+        <p style="text-align: center; color: #ccc;">No bookings found. Start booking your favourite homes!</p>
+      </div>
+      <div class="action-buttons">
+        <a href="/" class="btn btn-primary">Browse Homes</a>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
